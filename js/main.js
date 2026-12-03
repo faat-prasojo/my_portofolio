@@ -1,0 +1,384 @@
+// Hero title split reveal
+// Hero title: split into letters that rise from below once, in sequence
+(function initHeroSplitReveal() {
+    const heroTitle = document.getElementById('heroTitle');
+    if (!heroTitle) return;
+
+    const nameSpan = heroTitle.querySelector('.hero-name');
+    const nameChars = [];
+    let letterIndex = 0;
+
+    const splitTextNode = (textNode, isName) => {
+        const fragment = document.createDocumentFragment();
+        const parts = textNode.textContent.split(/(\s+)/);
+
+        parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+                fragment.appendChild(document.createTextNode(' '));
+                return;
+            }
+
+            const word = document.createElement('span');
+            word.className = 'split-word';
+
+            Array.from(part).forEach((character) => {
+                const char = document.createElement('span');
+                char.className = 'split-char';
+                char.textContent = character;
+                char.style.animationDelay = `${140 + letterIndex * 28}ms`;
+                word.appendChild(char);
+
+                if (isName) nameChars.push(char);
+                letterIndex += 1;
+            });
+
+            fragment.appendChild(word);
+        });
+
+        textNode.replaceWith(fragment);
+    };
+
+    const walk = (node, isName) => {
+        Array.from(node.childNodes).forEach((child) => {
+            if (child.nodeType === Node.TEXT_NODE) {
+                splitTextNode(child, isName);
+            } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== 'BR') {
+                walk(child, isName || child.classList.contains('hero-name'));
+            }
+        });
+    };
+
+    walk(heroTitle, false);
+
+    // Keep the peach-to-teal gradient continuous across the split letters
+    if (nameSpan && nameChars.length) {
+        nameSpan.classList.add('is-char-gradient');
+        const lastIndex = Math.max(1, nameChars.length - 1);
+
+        nameChars.forEach((char, index) => {
+            char.style.backgroundImage = 'linear-gradient(135deg, #FFB088 0%, #70EFDE 100%)';
+            char.style.backgroundSize = `${nameChars.length * 100}% 100%`;
+            char.style.backgroundPosition = `${(index / lastIndex) * 100}% 50%`;
+        });
+    }
+})();
+
+// Stagger children inside groups marked with data-stagger
+document.querySelectorAll('[data-stagger]').forEach((group) => {
+    const direction = group.getAttribute('data-stagger') || 'up';
+    Array.from(group.children).forEach((child, index) => {
+        if (!child.hasAttribute('data-reveal')) {
+            child.setAttribute('data-reveal', direction);
+        }
+        if (!child.style.getPropertyValue('--reveal-delay')) {
+            child.style.setProperty('--reveal-delay', `${index * 90}ms`);
+        }
+    });
+});
+
+// Reveal elements once when they enter the viewport
+const revealElements = document.querySelectorAll('[data-reveal]');
+if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -70px 0px'
+    });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+} else {
+    revealElements.forEach((el) => el.classList.add('is-revealed'));
+}
+
+// Compact navbar after scrolling
+const navbar = document.getElementById('navbar');
+const syncNavbar = () => navbar.classList.toggle('is-scrolled', window.scrollY > 24);
+syncNavbar();
+window.addEventListener('scroll', syncNavbar, { passive: true });
+
+// Highlight the navbar link for the section currently in view
+const sectionLinks = document.querySelectorAll('#navbar nav a, #mobileMenu .mobile-link:not(.bg-gradient-accent)');
+const setActiveSection = (id) => {
+    sectionLinks.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`));
+};
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveSection(entry.target.id);
+    });
+}, { rootMargin: '-45% 0px -50% 0px' });
+['hero', 'about', 'skills', 'projects', 'experience', 'contact'].forEach((id) => {
+    sectionObserver.observe(document.getElementById(id));
+});
+
+
+// Initialize Lucide Icons
+lucide.createIcons();
+
+// Fallback for avatar image if GitHub avatar has issues
+document.getElementById('profileImage').onerror = function() {
+    this.src = 'https://placehold.co/400x400/1E293B/2DD4BF?text=FP';
+};
+
+// Mobile Menu Toggle Logic
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileLinks = document.querySelectorAll('.mobile-link');
+
+menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+    mobileMenu.classList.toggle('flex');
+});
+
+mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+    });
+});
+
+// Copy to clipboard helper without alert()
+function copyToClipboard(text) {
+    const tempInput = document.createElement('input');
+    tempInput.value = text;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    document.execCommand('copy');
+    document.body.removeChild(tempInput);
+
+    showNotification('Teks berhasil disalin ke clipboard: ' + text, 'success');
+}
+
+// Form Submit Handler
+function handleFormSubmit(event) {
+    event.preventDefault();
+    showNotification('Terima kasih! Pesan Anda telah terkirim (Simulasi).', 'success');
+    document.getElementById('contactForm').reset();
+}
+
+// Custom Notification Handler
+function showNotification(message, type) {
+    const notif = document.getElementById('notification');
+    notif.classList.remove('hidden', 'bg-emerald-950/80', 'text-emerald-300', 'border-emerald-800');
+    
+    if(type === 'success') {
+        notif.classList.add('bg-emerald-950/80', 'text-emerald-300', 'border', 'border-emerald-800');
+    }
+    
+    notif.textContent = message;
+    
+    setTimeout(() => {
+        notif.classList.add('hidden');
+    }, 4000);
+}
+
+const galleryData = {
+    // GANTI src & caption sesuai file nilai aslimu (taruh di folder images/)
+    nilai: { title: "Dokumentasi Nilai Akademik", meta: "Politeknik Negeri Malang • IPK 3.74 / 4.00", images: [
+        { src: "images/KHS_1.jpg", caption: "Kartu Hasil Studi Semester 1" },
+        { src: "images/KHS_2.jpg", caption: "Kartu Hasil Studi Semester 2" },
+        { src: "images/KHS_3.jpg", caption: "Kartu Hasil Studi Semester 3" },
+        { src: "images/KHS_4.jpg", caption: "Kartu Hasil Studi Semester 4" }
+    ]},
+    hmti1: { title: "Organizing Committee Departemen PSDM", meta: "HMTI Polinema • Feb 2025 - Jan 2026", images: [
+        { src: "images/hmti-psdm-1.jpeg", caption: "Sertifikat Organizing Committee" },
+        { src: "images/hmti-psdm-2.jpg", caption: "Rapat Koordinasi Departemen" }
+    ]},
+    hmti2: { title: "Ketua Pelaksana Open Recruitment 2025", meta: "HMTI Polinema • 2025", images: [
+        { src: "images/hmti-oprec-1.jpg", caption: "Pembukaan Open Recruitment" },
+        { src: "images/hmti-oprec-2.jpg", caption: "Tahapan Seleksi" },
+        { src: "images/hmti-oprec-3.jpg", caption: "Diklat Lapangan" },
+        { src: "images/hmti-oprec-4.jpg", caption: "Diklat Lapangan" }
+    ]},
+    hmti3: { title: "Korlap PKKMB JTI Polinema 2025", meta: "HMTI Polinema • 2025", images: [
+        { src: "images/hmti-pkkmb-1.png", caption: "Koordinasi Mahasiswa Baru" },
+        { src: "images/hmti-pkkmb-2.jpeg", caption: "Rangkaian PKKMB JTI" }
+    ]},
+    hmti4: { title: "MC Seminar Nasional JTI 2025", meta: "HMTI Polinema • 2025", images: [
+        { src: "images/hmti-mc-4.jpg", caption: "Memandu Seminar Nasional" },
+        { src: "images/hmti-mc-1.jpg", caption: "Dokumentasi" },
+        { src: "images/hmti-mc-2.jpg", caption: "Foto Bersama" },
+        { src: "images/hmti-mc-3.jpg", caption: "Foto Bersama" }
+    ]},
+    playit: { title: "Volunteer Play IT JTI 2026", meta: "Divisi Acara & Hackathon Web Profile • April - Juni 2026", images: [
+        { src: "images/playit-1.jpeg", caption: "Sertifikat Panitia Play IT" },
+        { src: "images/playit-2.jpeg", caption: "Sertifikat Panitia Exhibition" },
+        { src: "images/playit-5.jpeg", caption: "Sertifikat Panitia Workshop" },
+        { src: "images/playit-3.jpeg", caption: "Sertifikat Panitia Webinar" },
+        { src: "images/playit-4.jpeg", caption: "Sertifikat Panitia Seminar" },
+    ]}
+};
+
+// Project Modal Logic
+const modalData = {
+    project1: {
+        title: "Sistem Manajemen Inventaris FIFO UMKM Supplier Telur",
+        period: "Januari 2026 - Juni 2026",
+        role: "Front-End Developer",
+        repo: "https://github.com/faat-prasojo/Supplier_telur",
+        images: [
+            { src: "images/supplier-telur-1.png", caption: "Dashboard Admin" },
+            { src: "images/supplier-telur-2.png", caption: "Manajemen Stok & Perhitungan FIFO" }
+        ],
+        stack: ["Laravel", "PHP", "HTML", "CSS", "JavaScript", "PostgreSQL", "GitHub"],
+        details: [
+            "Pengembangan algoritma perhitungan FIFO (First-In-First-Out) untuk penentuan Harga Pokok Penjualan (HPP) secara tepat.",
+            "Sistem Multi-Autentikasi terpisah untuk hak akses Admin Toko dan Pelanggan.",
+            "Kalkulasi biaya logistik dan pengiriman secara reaktif berdasarkan jarak lokasi pelanggan dan opsi moda kendaraan.",
+            "Integrasi modul pencatatan dan Manajemen Piutang pelanggan.",
+            "Penggunaan GitHub Workflow untuk kolaborasi tim 5 orang (PM, Back-End, UI/UX, Front-End)."
+        ]
+    },
+    project2: {
+        title: "Sistem Pendaftaran Magang Digital & Web IVSS Lab",
+        period: "Juni 2025 - September 2025",
+        role: "Web Developer (Front-End)",
+        repo: "https://github.com/faat-prasojo/PBL_IVSS",
+        images: [
+            { src: "images/ivss-1.png", caption: "Halaman Beranda Lab IVSS" },
+            { src: "images/ivss-2.png", caption: "Halaman Member" },
+            { src: "images/ivss-3.png", caption: "Berita dan Pengumuman" },
+            { src: "images/ivss-4.png", caption: "Daftar Riset" },
+            { src: "images/ivss-5.png", caption: "Dashboard Admin" },
+        ],
+        stack: ["PHP", "HTML5", "CSS3", "JavaScript", "PostgreSQL", "GitHub"],
+        details: [
+            "Perancangan antarmuka front-end responsif untuk manajemen konten dinamis Laboratorium (Bidang Riset, Fasilitas, dan Berita Kampus).",
+            "Pengembangan Sistem Pendaftaran Magang Digital untuk menyederhanakan alur berkas mahasiswa.",
+            "Sistem terintegrasi dengan 2 Role Pengguna: Admin Laboratorium IVSS dan Mahasiswa pendaftar magang.",
+            "Kolaborasi erat dalam tim Agile 5 orang bersama Project Manager, Software QA, UI/UX Designer, dan Back-end Developer."
+        ]
+    },
+    project3: {
+        title: "Sera-Z: Sistem Rekomendasi Pakaian Berbasis Mobile",
+        period: "September 2026 - Sekarang",
+        role: "Mobile Developer (Front-End)",
+        repo: "https://github.com/Bisminee/PBL-Mobile-Kelompok2-Semester5",
+        images: [],
+        stack: ["Flutter", "Dart", "SQLite", "Machine Learning", "GitHub"],
+        images: [
+            { src: "images/sera_Z1.png", caption: "Home Page" },
+            { src: "images/sera_Z2.png", caption: "Lemari Saya - Rekomendasi" },
+            { src: "images/sera_Z3.png", caption: "Lemari Saya - Pakaian" },
+            { src: "images/sera_Z4.png", caption: "Input Foto - Tambah Pakaian" }
+        ],
+        details: [
+            "Pengembangan front-end aplikasi mobile yang dinamis menggunakan Flutter, Dart, dan SQLite.",
+            "Menampilkan rekomendasi kombinasi gaya pakaian berbasis Machine Learning.",
+            "Kolaborasi lintas fungsi dalam tim 5 orang bersama Project Maneger, Back-End developer, UI/UX Designer.",
+            "Penggunaan GitHub untuk kolaborasi tim, manajemen perubahan kode, dan optimalisasi proses deployment."
+        ]
+    }
+};
+
+// Render grid gambar (dipakai modal proyek & modal organisasi)
+function renderGallery(key, images) {
+    return `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        ${images.map((img, i) => `
+            <figure class="rounded-xl overflow-hidden border border-slate-700 bg-slate-900/60 cursor-zoom-in group/img" onclick="openLightbox('${key}', ${i})">
+                <img src="${img.src}" alt="${img.caption}" loading="lazy" onerror="imgFallback(this)" class="w-full h-36 object-cover transition-transform duration-300 group-hover/img:scale-105">
+                <figcaption class="px-3 py-2 text-[11px] font-mono text-slate-400">${img.caption}</figcaption>
+            </figure>`).join('')}
+    </div>`;
+}
+
+// Modal dokumentasi organisasi
+function openGallery(key) {
+    const data = galleryData[key];
+    if (!data) return;
+    document.getElementById('modalContent').innerHTML = `
+        <span class="text-xs font-mono text-mintBlue-400 block mb-1">${data.meta}</span>
+        <h3 class="text-2xl font-bold text-white mb-4 pr-8">${data.title}</h3>
+        <h4 class="text-xs font-mono text-slate-400 mb-2 uppercase">Dokumentasi Kegiatan:</h4>
+        ${renderGallery(key, data.images)}
+    `;
+    document.getElementById('projectModal').classList.remove('hidden');
+}
+
+function openModal(key) {
+    const data = modalData[key];
+    if (!data) return;
+
+    const contentHtml = `
+        <span class="text-xs font-mono text-mintBlue-400 block mb-1">${data.period} • ${data.role}</span>
+        <h3 class="text-2xl font-bold text-white mb-4">${data.title}</h3>
+        
+        <div class="mb-6">
+            <h4 class="text-xs font-mono text-slate-400 mb-2 uppercase">Fitur & Implementasi Kunci:</h4>
+            <ul class="space-y-2 text-sm text-slate-300 font-light">
+                ${data.details.map(item => `<li class="flex items-start gap-2"><span class="text-pastelOrange-400 font-bold">•</span><span>${item}</span></li>`).join('')}
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="text-xs font-mono text-slate-400 mb-2 uppercase">Teknologi Digunakan:</h4>
+            <div class="flex flex-wrap gap-2">
+                ${data.stack.map(tech => `<span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-200 border border-slate-700">${tech}</span>`).join('')}
+            </div>
+        </div>
+
+        ${data.images && data.images.length ? `
+        <div class="mt-6">
+            <h4 class="text-xs font-mono text-slate-400 mb-2 uppercase">Dokumentasi Proyek:</h4>
+            ${renderGallery(key, data.images)}
+        </div>` : ''}
+
+        ${data.repo ? `
+        <a href="${data.repo}" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-accent text-darkbg font-semibold text-xs font-mono hover:opacity-90 transition-all">
+            <i data-lucide="code" class="w-3.5 h-3.5"></i>
+            <span>Lihat Source Code</span>
+        </a>` : ''}
+    `;
+
+    document.getElementById('modalContent').innerHTML = contentHtml;
+    lucide.createIcons(); // render ulang ikon yang baru disisipkan ke modal
+    document.getElementById('projectModal').classList.remove('hidden');
+}
+
+// Fallback kalau file gambar belum ada / path salah
+const IMG_PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><rect width="100%" height="100%" fill="#1E293B"/><text x="50%" y="50%" fill="#64748B" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">Screenshot belum ditambahkan</text></svg>');
+function imgFallback(el) {
+    el.onerror = null; // cegah loop kalau placeholder ikut gagal
+    el.src = IMG_PLACEHOLDER;
+}
+
+// Lightbox
+function openLightbox(key, index) {
+    const img = (modalData[key] || galleryData[key]).images[index];
+    const box = document.getElementById('imageLightbox');
+    const el = document.getElementById('lightboxImg');
+    el.onerror = function () { imgFallback(this); };
+    el.src = img.src;
+    el.alt = img.caption;
+    document.getElementById('lightboxCaption').textContent = img.caption;
+    box.classList.remove('hidden');
+    box.classList.add('flex');
+}
+function closeLightbox() {
+    const box = document.getElementById('imageLightbox');
+    box.classList.add('hidden');
+    box.classList.remove('flex');
+}
+document.getElementById('imageLightbox').addEventListener('click', closeLightbox);
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!document.getElementById('imageLightbox').classList.contains('hidden')) closeLightbox();
+    else closeModal();
+});
+
+function closeModal() {
+    document.getElementById('projectModal').classList.add('hidden');
+}
+
+// Close modal when clicking backdrop
+document.getElementById('projectModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeModal();
+    }
+});

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/init.js"></script>
     <title>Faatihurrizki Prasojo | Informatics Engineering Student & Developer</title>
     
     <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -17,87 +18,9 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     
     <!-- Custom Tailwind Config for Gradient Colors -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        darkbg: '#0B0F17',
-                        darkcard: 'rgba(18, 24, 38, 0.7)',
-                        pastelOrange: {
-                            400: '#FB923C',
-                            500: '#F97316',
-                            glow: 'rgba(249, 115, 22, 0.25)'
-                        },
-                        mintBlue: {
-                            300: '#5EEAD4',
-                            400: '#2DD4BF',
-                            glow: 'rgba(45, 212, 191, 0.25)'
-                        }
-                    },
-                    backgroundImage: {
-                        'gradient-accent': 'linear-gradient(135deg, #FB923C 0%, #2DD4BF 100%)',
-                        'gradient-text': 'linear-gradient(135deg, #FFC09F 0%, #A5F3FC 100%)',
-                        'gradient-card': 'linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)',
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="js/tailwind-config.js"></script>
     
-    <style>
-        /* Modern Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0B0F17;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1E293B;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #334155;
-        }
-
-        /* Ambient Glow Effects */
-        .glow-orange {
-            box-shadow: 0 0 50px -10px rgba(249, 115, 22, 0.3);
-        }
-        .glow-mint {
-            box-shadow: 0 0 50px -10px rgba(45, 212, 191, 0.3);
-        }
-        
-        /* Glassmorphism styling */
-        .glass-panel {
-            background: rgba(17, 24, 39, 0.65);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .glass-panel-hover {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .glass-panel-hover:hover {
-            border-color: rgba(45, 212, 191, 0.3);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
-        }
-
-        /* Custom text gradient */
-        .text-gradient {
-            background: linear-gradient(135deg, #FFB088 0%, #70EFDE 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="bg-darkbg text-slate-300 font-sans antialiased selection:bg-mintBlue-400 selection:text-slate-900 relative overflow-x-hidden">
 
@@ -105,21 +28,34 @@
     <div class="fixed top-0 left-1/4 -translate-x-1/2 w-[500px] h-[500px] bg-pastelOrange-500/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
     <div class="fixed bottom-1/3 right-10 w-[600px] h-[600px] bg-mintBlue-400/10 rounded-full blur-[140px] pointer-events-none -z-10"></div>
 
+    <!-- Subtle film-grain texture -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- SVG refraction filter used by the liquid glass navbar -->
+    <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+        <defs>
+            <filter id="liquid-refract" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.011 0.035" numOctaves="2" seed="4" result="noise" />
+                <feGaussianBlur in="noise" stdDeviation="1.6" result="softNoise" />
+                <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="18" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+        </defs>
+    </svg>
+
     <!-- Navigation Bar -->
     <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-4 transition-all duration-300" id="navbar">
-        <div class="max-w-6xl mx-auto glass-panel rounded-2xl px-5 py-3 flex justify-between items-center">
-            <a href="#hero" class="text-xl font-bold font-mono tracking-wider text-white flex items-center gap-2">
-                <span class="inline-block w-3 h-3 rounded-full bg-gradient-accent"></span>
-                <span>Portofolio</span>
+        <div class="max-w-6xl mx-auto liquid-glass rounded-2xl px-5 py-3 flex justify-between items-center">
+            <a href="#hero" aria-label="Beranda" class="text-white hover:text-mintBlue-300 transition-colors flex items-center">
+                <i data-lucide="house" class="w-6 h-6"></i>
             </a>
 
             <!-- Desktop Nav Links -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
-                <a href="#about" class="hover:text-mintBlue-300 transition-colors">Tentang</a>
-                <a href="#skills" class="hover:text-mintBlue-300 transition-colors">Keahlian</a>
-                <a href="#projects" class="hover:text-mintBlue-300 transition-colors">Proyek</a>
-                <a href="#experience" class="hover:text-mintBlue-300 transition-colors">Pengalaman</a>
-                <a href="#contact" class="hover:text-mintBlue-300 transition-colors">Kontak</a>
+                <a href="#about" class="nav-link relative hover:text-mintBlue-300 transition-colors">Tentang</a>
+                <a href="#skills" class="nav-link relative hover:text-mintBlue-300 transition-colors">Keahlian</a>
+                <a href="#projects" class="nav-link relative hover:text-mintBlue-300 transition-colors">Proyek</a>
+                <a href="#experience" class="nav-link relative hover:text-mintBlue-300 transition-colors">Pengalaman</a>
+                <a href="#contact" class="nav-link relative hover:text-mintBlue-300 transition-colors">Kontak</a>
             </nav>
 
             <!-- Action Button -->
@@ -136,7 +72,7 @@
         </div>
 
         <!-- Mobile Nav Menu -->
-        <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 glass-panel rounded-2xl p-5 flex-col gap-4">
+        <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 liquid-glass rounded-2xl p-5 flex-col gap-4">
             <a href="#about" class="mobile-link text-slate-300 hover:text-mintBlue-300 transition-colors py-1">Tentang</a>
             <a href="#skills" class="mobile-link text-slate-300 hover:text-mintBlue-300 transition-colors py-1">Keahlian</a>
             <a href="#projects" class="mobile-link text-slate-300 hover:text-mintBlue-300 transition-colors py-1">Proyek</a>
@@ -155,23 +91,18 @@
                 
                 <!-- Hero Left Column: Text & CTA -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-mintBlue-400/30 text-xs text-mintBlue-300 font-medium">
-                        <span class="w-2 h-2 rounded-full bg-mintBlue-400 animate-pulse"></span>
-                        Available for Frontend Development
-                    </div>
-
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                    <h1 id="heroTitle" aria-label="Halo, Saya Faatihurrizki Prasojo" class="hero-title text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
                         Halo, Saya <br class="hidden sm:inline" />
-                        <span class="text-gradient">Faatihurrizki Prasojo</span>
+                        <span class="text-gradient hero-name">Faatihurrizki Prasojo</span>
                     </h1>
 
                     <!-- Exact Tagline Requirement -->
-                    <p class="text-lg sm:text-xl font-mono text-slate-300 font-medium tracking-wide">
+                    <p data-reveal="up" style="--reveal-delay: 820ms" class="text-lg sm:text-xl font-mono text-slate-300 font-medium tracking-wide">
                         Informatics Engineering Student at Malang State Polytechnic
                     </p>
 
                     <!-- CTAs & Socials -->
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                    <div data-reveal="up" style="--reveal-delay: 980ms" class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
                         <a href="#projects" class="px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-accent text-slate-950 hover:shadow-lg hover:shadow-mintBlue-400/20 transition-all flex items-center gap-2">
                             <span>Lihat Portfolio Proyek</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -187,7 +118,7 @@
                     </div>
 
                     <!-- Quick Info Badges -->
-                    <div class="pt-6 border-t border-slate-800/80 flex flex-wrap justify-center lg:justify-start gap-6 text-slate-400 text-xs font-mono">
+                    <div data-reveal="up" style="--reveal-delay: 1140ms" class="pt-6 border-t border-slate-800/80 flex flex-wrap justify-center lg:justify-start gap-6 text-slate-400 text-xs font-mono">
                         <div class="flex items-center gap-2">
                             <i data-lucide="map-pin" class="w-4 h-4 text-pastelOrange-400"></i>
                             <span>Malang, Jawa Timur</span>
@@ -200,7 +131,7 @@
                 </div>
 
                 <!-- Hero Right Column: Profile Card & Photo -->
-                <div class="lg:col-span-5 flex justify-center">
+                <div data-reveal="right" style="--reveal-delay: 320ms" class="lg:col-span-5 flex justify-center">
                     <div class="relative w-full max-w-sm">
                         <!-- Gradient backdrop aura -->
                         <div class="absolute -inset-1 rounded-3xl bg-gradient-accent opacity-30 blur-xl"></div>
@@ -244,12 +175,12 @@
     <section id="about" class="py-20 relative">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs font-mono tracking-widest text-mintBlue-400 uppercase mb-2">Profil Ringkas</h2>
-                <p class="text-3xl font-bold text-white">Latar Belakang & Pendidikan</p>
-                <div class="w-12 h-1 bg-gradient-accent mx-auto mt-4 rounded-full"></div>
+                <h2 data-reveal="up" class="text-xs font-mono tracking-widest text-mintBlue-400 uppercase mb-2">Profil Ringkas</h2>
+                <p data-reveal="up" style="--reveal-delay: 90ms" class="text-3xl font-bold text-white">Latar Belakang & Pendidikan</p>
+                <div data-reveal="line" style="--reveal-delay: 170ms" class="w-12 h-1 bg-gradient-accent mx-auto mt-4 rounded-full"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+            <div data-stagger="up" class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
                 <!-- Summary Card -->
                 <div class="md:col-span-7 glass-panel rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
                     <div>
@@ -326,12 +257,12 @@
     <section id="skills" class="py-20 relative bg-slate-950/40">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs font-mono tracking-widest text-pastelOrange-400 uppercase mb-2">Kompetensi Teknikal</h2>
-                <p class="text-3xl font-bold text-white">Skill & Tech Stack</p>
-                <div class="w-12 h-1 bg-gradient-accent mx-auto mt-4 rounded-full"></div>
+                <h2 data-reveal="up" class="text-xs font-mono tracking-widest text-pastelOrange-400 uppercase mb-2">Kompetensi Teknikal</h2>
+                <p data-reveal="up" style="--reveal-delay: 90ms" class="text-3xl font-bold text-white">Skill & Tech Stack</p>
+                <div data-reveal="line" style="--reveal-delay: 170ms" class="w-12 h-1 bg-gradient-accent mx-auto mt-4 rounded-full"></div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div data-stagger="up" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 
                 <!-- Skill Category: Web Development -->
                 <div class="glass-panel glass-panel-hover rounded-2xl p-6">
@@ -441,12 +372,12 @@
     <section id="projects" class="py-20 relative">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs font-mono tracking-widest text-mintBlue-400 uppercase mb-2">Portofolio</h2>
-                <p class="text-3xl font-bold text-white">Pengalaman Proyek</p>
-                <div class="w-12 h-1 bg-gradient-accent mx-auto mt-4 rounded-full"></div>
+                <h2 data-reveal="up" class="text-xs font-mono tracking-widest text-mintBlue-400 uppercase mb-2">Portofolio</h2>
+                <p data-reveal="up" style="--reveal-delay: 90ms" class="text-3xl font-bold text-white">Pengalaman Proyek</p>
+                <div data-reveal="line" style="--reveal-delay: 170ms" class="w-12 h-1 bg-gradient-accent mx-auto mt-4 rounded-full"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div data-stagger="scale" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 
                 <!-- Project 1: UMKM Supplier Telur -->
                 <div class="glass-panel glass-panel-hover rounded-3xl overflow-hidden p-6 sm:p-8 flex flex-col justify-between group border border-slate-800">
@@ -659,12 +590,12 @@
     <section id="experience" class="py-20 relative bg-slate-950/40">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs font-mono tracking-widest text-pastelOrange-400 uppercase mb-2">Kepemimpinan & Organisasi</h2>
-                <p class="text-3xl font-bold text-white">Pengalaman Organisasi</p>
-                <div class="w-12 h-1 bg-gradient-accent mx-auto mt-4 rounded-full"></div>
+                <h2 data-reveal="up" class="text-xs font-mono tracking-widest text-pastelOrange-400 uppercase mb-2">Kepemimpinan & Organisasi</h2>
+                <p data-reveal="up" style="--reveal-delay: 90ms" class="text-3xl font-bold text-white">Pengalaman Organisasi</p>
+                <div data-reveal="line" style="--reveal-delay: 170ms" class="w-12 h-1 bg-gradient-accent mx-auto mt-4 rounded-full"></div>
             </div>
 
-            <div class="max-w-4xl mx-auto space-y-8">
+            <div data-stagger="up" class="max-w-4xl mx-auto space-y-8">
                 
                 <!-- Experience Item 1: HMTI Polinema -->
                 <div class="glass-panel rounded-2xl p-6 sm:p-8 relative overflow-hidden">
@@ -783,15 +714,15 @@
     <section id="contact" class="py-20 relative">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs font-mono tracking-widest text-mintBlue-400 uppercase mb-2">Mulai Kolaborasi</h2>
-                <p class="text-3xl font-bold text-white">Hubungi Saya</p>
-                <div class="w-12 h-1 bg-gradient-accent mx-auto mt-4 rounded-full"></div>
+                <h2 data-reveal="up" class="text-xs font-mono tracking-widest text-mintBlue-400 uppercase mb-2">Mulai Kolaborasi</h2>
+                <p data-reveal="up" style="--reveal-delay: 90ms" class="text-3xl font-bold text-white">Hubungi Saya</p>
+                <div data-reveal="line" style="--reveal-delay: 170ms" class="w-12 h-1 bg-gradient-accent mx-auto mt-4 rounded-full"></div>
             </div>
 
             <div class="flex justify-center">
                 
                 <!-- Contact Info Column -->
-                <div class="w-full max-w-3xl glass-panel rounded-3xl p-6 sm:p-10 space-y-6">
+                <div data-reveal="scale" class="w-full max-w-3xl glass-panel rounded-3xl p-6 sm:p-10 space-y-6">
                     <h3 class="text-2xl sm:text-3xl font-bold text-white mb-2 text-center">Informasi Kontak</h3>
                     <p class="text-slate-400 text-sm sm:text-base leading-relaxed font-light mb-8 text-center max-w-2xl mx-auto">
                         Apakah Anda memiliki proyek web/mobile, tawaran magang, atau ingin berdiskusi mengenai teknologi? Jangan ragu untuk menghubungi saya melalui saluran di bawah ini.
@@ -884,272 +815,5 @@
     </div>
 
     <!-- JAVASCRIPT FOR INTERACTION -->
-    <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
-
-        // Fallback for avatar image if GitHub avatar has issues
-        document.getElementById('profileImage').onerror = function() {
-            this.src = 'https://placehold.co/400x400/1E293B/2DD4BF?text=FP';
-        };
-
-        // Mobile Menu Toggle Logic
-        const menuBtn = document.getElementById('menuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            mobileMenu.classList.toggle('flex');
-        });
-
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                mobileMenu.classList.remove('flex');
-            });
-        });
-
-        // Copy to clipboard helper without alert()
-        function copyToClipboard(text) {
-            const tempInput = document.createElement('input');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-
-            showNotification('Teks berhasil disalin ke clipboard: ' + text, 'success');
-        }
-
-        // Form Submit Handler
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            showNotification('Terima kasih! Pesan Anda telah terkirim (Simulasi).', 'success');
-            document.getElementById('contactForm').reset();
-        }
-
-        // Custom Notification Handler
-        function showNotification(message, type) {
-            const notif = document.getElementById('notification');
-            notif.classList.remove('hidden', 'bg-emerald-950/80', 'text-emerald-300', 'border-emerald-800');
-            
-            if(type === 'success') {
-                notif.classList.add('bg-emerald-950/80', 'text-emerald-300', 'border', 'border-emerald-800');
-            }
-            
-            notif.textContent = message;
-            
-            setTimeout(() => {
-                notif.classList.add('hidden');
-            }, 4000);
-        }
-
-        const galleryData = {
-            // GANTI src & caption sesuai file nilai aslimu (taruh di folder images/)
-            nilai: { title: "Dokumentasi Nilai Akademik", meta: "Politeknik Negeri Malang • IPK 3.74 / 4.00", images: [
-                { src: "images/KHS_1.jpg", caption: "Kartu Hasil Studi Semester 1" },
-                { src: "images/KHS_2.jpg", caption: "Kartu Hasil Studi Semester 2" },
-                { src: "images/KHS_3.jpg", caption: "Kartu Hasil Studi Semester 3" },
-                { src: "images/KHS_4.jpg", caption: "Kartu Hasil Studi Semester 4" }
-            ]},
-            hmti1: { title: "Organizing Committee Departemen PSDM", meta: "HMTI Polinema • Feb 2025 - Jan 2026", images: [
-                { src: "images/hmti-psdm-1.jpeg", caption: "Sertifikat Organizing Committee" },
-                { src: "images/hmti-psdm-2.jpg", caption: "Rapat Koordinasi Departemen" }
-            ]},
-            hmti2: { title: "Ketua Pelaksana Open Recruitment 2025", meta: "HMTI Polinema • 2025", images: [
-                { src: "images/hmti-oprec-1.jpg", caption: "Pembukaan Open Recruitment" },
-                { src: "images/hmti-oprec-2.jpg", caption: "Tahapan Seleksi" },
-                { src: "images/hmti-oprec-3.jpg", caption: "Diklat Lapangan" },
-                { src: "images/hmti-oprec-4.jpg", caption: "Diklat Lapangan" }
-            ]},
-            hmti3: { title: "Korlap PKKMB JTI Polinema 2025", meta: "HMTI Polinema • 2025", images: [
-                { src: "images/hmti-pkkmb-1.png", caption: "Koordinasi Mahasiswa Baru" },
-                { src: "images/hmti-pkkmb-2.jpeg", caption: "Rangkaian PKKMB JTI" }
-            ]},
-            hmti4: { title: "MC Seminar Nasional JTI 2025", meta: "HMTI Polinema • 2025", images: [
-                { src: "images/hmti-mc-4.jpg", caption: "Memandu Seminar Nasional" },
-                { src: "images/hmti-mc-1.jpg", caption: "Dokumentasi" },
-                { src: "images/hmti-mc-2.jpg", caption: "Foto Bersama" },
-                { src: "images/hmti-mc-3.jpg", caption: "Foto Bersama" }
-            ]},
-            playit: { title: "Volunteer Play IT JTI 2026", meta: "Divisi Acara & Hackathon Web Profile • April - Juni 2026", images: [
-                { src: "images/playit-1.jpeg", caption: "Sertifikat Panitia Play IT" },
-                { src: "images/playit-2.jpeg", caption: "Sertifikat Panitia Exhibition" },
-                { src: "images/playit-5.jpeg", caption: "Sertifikat Panitia Workshop" },
-                { src: "images/playit-3.jpeg", caption: "Sertifikat Panitia Webinar" },
-                { src: "images/playit-4.jpeg", caption: "Sertifikat Panitia Seminar" },
-            ]}
-        };
-
-        // Project Modal Logic
-        const modalData = {
-            project1: {
-                title: "Sistem Manajemen Inventaris FIFO UMKM Supplier Telur",
-                period: "Januari 2026 - Juni 2026",
-                role: "Front-End Developer",
-                repo: "https://github.com/faat-prasojo/Supplier_telur",
-                images: [
-                    { src: "images/supplier-telur-1.png", caption: "Dashboard Admin" },
-                    { src: "images/supplier-telur-2.png", caption: "Manajemen Stok & Perhitungan FIFO" }
-                ],
-                stack: ["Laravel", "PHP", "HTML", "CSS", "JavaScript", "PostgreSQL", "GitHub"],
-                details: [
-                    "Pengembangan algoritma perhitungan FIFO (First-In-First-Out) untuk penentuan Harga Pokok Penjualan (HPP) secara tepat.",
-                    "Sistem Multi-Autentikasi terpisah untuk hak akses Admin Toko dan Pelanggan.",
-                    "Kalkulasi biaya logistik dan pengiriman secara reaktif berdasarkan jarak lokasi pelanggan dan opsi moda kendaraan.",
-                    "Integrasi modul pencatatan dan Manajemen Piutang pelanggan.",
-                    "Penggunaan GitHub Workflow untuk kolaborasi tim 5 orang (PM, Back-End, UI/UX, Front-End)."
-                ]
-            },
-            project2: {
-                title: "Sistem Pendaftaran Magang Digital & Web IVSS Lab",
-                period: "Juni 2025 - September 2025",
-                role: "Web Developer (Front-End)",
-                repo: "https://github.com/faat-prasojo/PBL_IVSS",
-                images: [
-                    { src: "images/ivss-1.png", caption: "Halaman Beranda Lab IVSS" },
-                    { src: "images/ivss-2.png", caption: "Halaman Member" },
-                    { src: "images/ivss-3.png", caption: "Berita dan Pengumuman" },
-                    { src: "images/ivss-4.png", caption: "Daftar Riset" },
-                    { src: "images/ivss-5.png", caption: "Dashboard Admin" },
-                ],
-                stack: ["PHP", "HTML5", "CSS3", "JavaScript", "PostgreSQL", "GitHub"],
-                details: [
-                    "Perancangan antarmuka front-end responsif untuk manajemen konten dinamis Laboratorium (Bidang Riset, Fasilitas, dan Berita Kampus).",
-                    "Pengembangan Sistem Pendaftaran Magang Digital untuk menyederhanakan alur berkas mahasiswa.",
-                    "Sistem terintegrasi dengan 2 Role Pengguna: Admin Laboratorium IVSS dan Mahasiswa pendaftar magang.",
-                    "Kolaborasi erat dalam tim Agile 5 orang bersama Project Manager, Software QA, UI/UX Designer, dan Back-end Developer."
-                ]
-            },
-            project3: {
-                title: "Sera-Z: Sistem Rekomendasi Pakaian Berbasis Mobile",
-                period: "September 2026 - Sekarang",
-                role: "Mobile Developer (Front-End)",
-                repo: "https://github.com/Bisminee/PBL-Mobile-Kelompok2-Semester5",
-                images: [],
-                stack: ["Flutter", "Dart", "SQLite", "Machine Learning", "GitHub"],
-                images: [
-                    { src: "images/sera_Z1.png", caption: "Home Page" },
-                    { src: "images/sera_Z2.png", caption: "Lemari Saya - Rekomendasi" },
-                    { src: "images/sera_Z3.png", caption: "Lemari Saya - Pakaian" },
-                    { src: "images/sera_Z4.png", caption: "Input Foto - Tambah Pakaian" }
-                ],
-                details: [
-                    "Pengembangan front-end aplikasi mobile yang dinamis menggunakan Flutter, Dart, dan SQLite.",
-                    "Menampilkan rekomendasi kombinasi gaya pakaian berbasis Machine Learning.",
-                    "Kolaborasi lintas fungsi dalam tim 5 orang bersama Project Maneger, Back-End developer, UI/UX Designer.",
-                    "Penggunaan GitHub untuk kolaborasi tim, manajemen perubahan kode, dan optimalisasi proses deployment."
-                ]
-            }
-        };
-
-        // Render grid gambar (dipakai modal proyek & modal organisasi)
-        function renderGallery(key, images) {
-            return `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                ${images.map((img, i) => `
-                    <figure class="rounded-xl overflow-hidden border border-slate-700 bg-slate-900/60 cursor-zoom-in group/img" onclick="openLightbox('${key}', ${i})">
-                        <img src="${img.src}" alt="${img.caption}" loading="lazy" onerror="imgFallback(this)" class="w-full h-36 object-cover transition-transform duration-300 group-hover/img:scale-105">
-                        <figcaption class="px-3 py-2 text-[11px] font-mono text-slate-400">${img.caption}</figcaption>
-                    </figure>`).join('')}
-            </div>`;
-        }
-
-        // Modal dokumentasi organisasi
-        function openGallery(key) {
-            const data = galleryData[key];
-            if (!data) return;
-            document.getElementById('modalContent').innerHTML = `
-                <span class="text-xs font-mono text-mintBlue-400 block mb-1">${data.meta}</span>
-                <h3 class="text-2xl font-bold text-white mb-4 pr-8">${data.title}</h3>
-                <h4 class="text-xs font-mono text-slate-400 mb-2 uppercase">Dokumentasi Kegiatan:</h4>
-                ${renderGallery(key, data.images)}
-            `;
-            document.getElementById('projectModal').classList.remove('hidden');
-        }
-
-        function openModal(key) {
-            const data = modalData[key];
-            if (!data) return;
-
-            const contentHtml = `
-                <span class="text-xs font-mono text-mintBlue-400 block mb-1">${data.period} • ${data.role}</span>
-                <h3 class="text-2xl font-bold text-white mb-4">${data.title}</h3>
-                
-                <div class="mb-6">
-                    <h4 class="text-xs font-mono text-slate-400 mb-2 uppercase">Fitur & Implementasi Kunci:</h4>
-                    <ul class="space-y-2 text-sm text-slate-300 font-light">
-                        ${data.details.map(item => `<li class="flex items-start gap-2"><span class="text-pastelOrange-400 font-bold">•</span><span>${item}</span></li>`).join('')}
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="text-xs font-mono text-slate-400 mb-2 uppercase">Teknologi Digunakan:</h4>
-                    <div class="flex flex-wrap gap-2">
-                        ${data.stack.map(tech => `<span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-200 border border-slate-700">${tech}</span>`).join('')}
-                    </div>
-                </div>
-
-                ${data.images && data.images.length ? `
-                <div class="mt-6">
-                    <h4 class="text-xs font-mono text-slate-400 mb-2 uppercase">Dokumentasi Proyek:</h4>
-                    ${renderGallery(key, data.images)}
-                </div>` : ''}
-
-                ${data.repo ? `
-                <a href="${data.repo}" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-accent text-darkbg font-semibold text-xs font-mono hover:opacity-90 transition-all">
-                    <i data-lucide="code" class="w-3.5 h-3.5"></i>
-                    <span>Lihat Source Code</span>
-                </a>` : ''}
-            `;
-
-            document.getElementById('modalContent').innerHTML = contentHtml;
-            lucide.createIcons(); // render ulang ikon yang baru disisipkan ke modal
-            document.getElementById('projectModal').classList.remove('hidden');
-        }
-
-        // Fallback kalau file gambar belum ada / path salah
-        const IMG_PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-            '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><rect width="100%" height="100%" fill="#1E293B"/><text x="50%" y="50%" fill="#64748B" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">Screenshot belum ditambahkan</text></svg>');
-        function imgFallback(el) {
-            el.onerror = null; // cegah loop kalau placeholder ikut gagal
-            el.src = IMG_PLACEHOLDER;
-        }
-
-        // Lightbox
-        function openLightbox(key, index) {
-            const img = (modalData[key] || galleryData[key]).images[index];
-            const box = document.getElementById('imageLightbox');
-            const el = document.getElementById('lightboxImg');
-            el.onerror = function () { imgFallback(this); };
-            el.src = img.src;
-            el.alt = img.caption;
-            document.getElementById('lightboxCaption').textContent = img.caption;
-            box.classList.remove('hidden');
-            box.classList.add('flex');
-        }
-        function closeLightbox() {
-            const box = document.getElementById('imageLightbox');
-            box.classList.add('hidden');
-            box.classList.remove('flex');
-        }
-        document.getElementById('imageLightbox').addEventListener('click', closeLightbox);
-        document.addEventListener('keydown', (e) => {
-            if (e.key !== 'Escape') return;
-            if (!document.getElementById('imageLightbox').classList.contains('hidden')) closeLightbox();
-            else closeModal();
-        });
-
-        function closeModal() {
-            document.getElementById('projectModal').classList.add('hidden');
-        }
-
-        // Close modal when clicking backdrop
-        document.getElementById('projectModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeModal();
-            }
-        });
-    </script>
-</body>
+    <script src="js/main.js"></script>
 </html>
