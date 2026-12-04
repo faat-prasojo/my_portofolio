@@ -408,6 +408,10 @@ document.getElementById('projectModal').addEventListener('click', function(e) {
         dot.classList.toggle('is-visible', next);
     }
 
+    function setPressed(next) {
+        ring.classList.toggle('is-pressed', next);
+    }
+
     document.addEventListener('mousemove', (event) => {
         pointerX = event.clientX;
         pointerY = event.clientY;
@@ -418,10 +422,17 @@ document.getElementById('projectModal').addEventListener('click', function(e) {
         setVisible(true);
     }, { passive: true });
 
-    document.addEventListener('mouseleave', () => setVisible(false));
-    window.addEventListener('blur', () => setVisible(false));
-    document.addEventListener('mousedown', () => ring.classList.add('is-pressed'));
-    document.addEventListener('mouseup', () => ring.classList.remove('is-pressed'));
+    document.addEventListener('mouseleave', () => {
+        setPressed(false);
+        setVisible(false);
+    });
+    window.addEventListener('blur', () => {
+        setPressed(false);
+        setVisible(false);
+    });
+    document.addEventListener('pointerdown', () => setPressed(true));
+    document.addEventListener('pointerup', () => setPressed(false));
+    document.addEventListener('pointercancel', () => setPressed(false));
 
     function follow() {
         ringX += (pointerX - ringX) * 0.18;
