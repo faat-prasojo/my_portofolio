@@ -259,3 +259,69 @@
         animation: none;
     }
 }
+
+/* Circle follower cursor (aktif hanya di perangkat dengan pointer presisi) */
+@media (hover: hover) and (pointer: fine) {
+    body.has-custom-cursor,
+    body.has-custom-cursor * {
+        cursor: none !important;
+    }
+}
+
+.cursor-follower,
+.cursor-follower-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 9999;
+    will-change: transform;
+}
+
+.cursor-follower {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(112, 239, 222, 0.75);
+    border-radius: 9999px;
+    background: rgba(112, 239, 222, 0.05);
+    box-shadow: 0 0 24px -6px rgba(112, 239, 222, 0.55);
+    transition:
+        width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        opacity 0.2s ease;
+}
+
+.cursor-follower-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #70EFDE;
+    box-shadow: 0 0 10px rgba(112, 239, 222, 0.9);
+    transition: opacity 0.2s ease;
+}
+
+.cursor-follower.is-visible,
+.cursor-follower-dot.is-visible {
+    opacity: 1;
+}
+
+.cursor-follower.is-hovering {
+    width: 62px;
+    height: 62px;
+    border-color: rgba(112, 239, 222, 0.95);
+    background: rgba(112, 239, 222, 0.12);
+}
+
+.cursor-follower.is-pressed {
+    scale: 0.82;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor-follower,
+    .cursor-follower-dot {
+        display: none;
+    }
+}

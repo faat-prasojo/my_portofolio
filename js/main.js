@@ -375,3 +375,60 @@ document.getElementById('projectModal').addEventListener('click', function(e) {
         closeModal();
     }
 });
+
+// Circle follower cursor (hanya perangkat dengan pointer presisi)
+(function initCircleFollowerCursor() {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!finePointer.matches || reducedMotion.matches) return;
+
+    const ring = document.createElement('div');
+    ring.className = 'cursor-follower';
+    ring.setAttribute('aria-hidden', 'true');
+
+    const dot = document.createElement('div');
+    dot.className = 'cursor-follower-dot';
+    dot.setAttribute('aria-hidden', 'true');
+
+    document.body.append(ring, dot);
+    document.body.classList.add('has-custom-cursor');
+
+    const interactiveSelector = 'a, button, [role="button"], input, textarea, select, label, summary, .cursor-hover';
+
+    let pointerX = window.innerWidth / 2;
+    let pointerY = window.innerHeight / 2;
+    let ringX = pointerX;
+    let ringY = pointerY;
+    let visible = false;
+
+    function setVisible(next) {
+        if (visible === next) return;
+        visible = next;
+        ring.classList.toggle('is-visible', next);
+        dot.classList.toggle('is-visible', next);
+    }
+
+    document.addEventListener('mousemove', (event) => {
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+
+        dot.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, -50%)`;
+        const hovering = event.target instanceof Element && Boolean(event.target.closest(interactiveSelector));
+        ring.classList.toggle('is-hovering', hovering);
+        setVisible(true);
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => setVisible(false));
+    window.addEventListener('blur', () => setVisible(false));
+    document.addEventListener('mousedown', () => ring.classList.add('is-pressed'));
+    document.addEventListener('mouseup', () => ring.classList.remove('is-pressed'));
+
+    function follow() {
+        ringX += (pointerX - ringX) * 0.18;
+        ringY += (pointerY - ringY) * 0.18;
+        ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+        requestAnimationFrame(follow);
+    }
+
+    requestAnimationFrame(follow);
+})();
