@@ -178,13 +178,6 @@ function showNotification(message, type) {
 }
 
 const galleryData = {
-    // GANTI src & caption sesuai file nilai aslimu (taruh di folder images/)
-    nilai: { title: "Dokumentasi Nilai Akademik", meta: "Politeknik Negeri Malang • IPK 3.74 / 4.00", images: [
-        { src: "images/KHS_1.jpg", caption: "Kartu Hasil Studi Semester 1" },
-        { src: "images/KHS_2.jpg", caption: "Kartu Hasil Studi Semester 2" },
-        { src: "images/KHS_3.jpg", caption: "Kartu Hasil Studi Semester 3" },
-        { src: "images/KHS_4.jpg", caption: "Kartu Hasil Studi Semester 4" }
-    ]},
     hmti1: { title: "Organizing Committee Departemen PSDM", meta: "HMTI Polinema • Feb 2025 - Jan 2026", images: [
         { src: "images/hmti-psdm-1.jpeg", caption: "Sertifikat Organizing Committee" },
         { src: "images/hmti-psdm-2.jpg", caption: "Rapat Koordinasi Departemen" }
