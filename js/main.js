@@ -257,21 +257,21 @@ const modalData = {
     project3: {
         title: "Sera-Z: Sistem Rekomendasi Pakaian Berbasis Mobile",
         period: "September 2026 - Sekarang",
-        role: "Mobile Developer (Front-End)",
+        role: "Mobile Developer",
         repo: "https://github.com/Bisminee/PBL-Mobile-Kelompok2-Semester5",
-        images: [],
-        stack: ["Flutter", "Dart", "SQLite", "Machine Learning", "GitHub"],
+        stack: ["Flutter", "Dart", "SQLite", "TensorFlow Lite", "Riverpod", "GitHub"],
         images: [
-            { src: "images/sera_Z1.png", caption: "Home Page" },
-            { src: "images/sera_Z2.png", caption: "Lemari Saya - Rekomendasi" },
-            { src: "images/sera_Z3.png", caption: "Lemari Saya - Pakaian" },
-            { src: "images/sera_Z4.png", caption: "Input Foto - Tambah Pakaian" }
+            { src: "images/sera_z-_pakaian_tersimpan.jpeg", caption: "Lemari Saya - Pakaian Tersimpan" },
+            { src: "images/sera_z-_rekomendasi_outfit.jpeg", caption: "Rekomendasi Outfit" },
+            { src: "images/sera_z-_outfit_tersimpan.jpeg", caption: "Outfit Tersimpan" },
+            { src: "images/sera_z-_detail_rekomendasi.jpeg", caption: "Detail Rekomendasi" },
+            { src: "images/sera_z-_detail_pakaian.jpeg", caption: "Detail Pakaian" }
         ],
         details: [
-            "Pengembangan front-end aplikasi mobile yang dinamis menggunakan Flutter, Dart, dan SQLite.",
-            "Menampilkan rekomendasi kombinasi gaya pakaian berbasis Machine Learning.",
-            "Kolaborasi lintas fungsi dalam tim 5 orang bersama Project Maneger, Back-End developer, UI/UX Designer.",
-            "Penggunaan GitHub untuk kolaborasi tim, manajemen perubahan kode, dan optimalisasi proses deployment."
+            "Mengembangkan aplikasi mobile Flutter/Dart untuk klasifikasi jenis pakaian dan rekomendasi outfit on-device, mencakup alur kamera, pratinjau foto, hasil deteksi, lemari pakaian digital, hingga detail rekomendasi.",
+            "Mengintegrasikan model YOLO11n-cls ke perangkat melalui TensorFlow Lite dan membangun mesin rekomendasi yang menggabungkan skor pasangan dari model (sekitar 51 ribu kombinasi), harmoni warna, dan aturan formalitas, lengkap dengan skor serta alasan kecocokan.",
+            "Merancang lapisan data SQLite (sqflite) untuk lemari, outfit tersimpan, riwayat rekomendasi, preferensi, dan data skor model; menyusun 60+ unit/widget test untuk database, classifier, ekstraksi warna, dan mesin rekomendasi.",
+            "Berkolaborasi dengan Project Manager, QA Engineer, ML Engineer, dan sesama mobile developer dalam tim 5 orang melalui alur branch fitur, pull request, dan code review di GitHub hingga build APK Android."
         ]
     }
 };
