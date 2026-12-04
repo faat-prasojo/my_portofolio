@@ -77,6 +77,19 @@ document.querySelectorAll('[data-stagger]').forEach((group) => {
     });
 });
 
+// Lenis: smooth scroll (inertial glide)
+let lenis = null;
+if (window.Lenis) {
+    lenis = new Lenis({
+        lerp: 0.1,
+        smoothWheel: true,
+        anchors: true,
+        autoRaf: true,
+        stopInertiaOnNavigate: true
+    });
+    window.lenis = lenis;
+}
+
 // Reveal elements once when they enter the viewport
 const revealElements = document.querySelectorAll('[data-reveal]');
 if ('IntersectionObserver' in window) {
@@ -443,3 +456,27 @@ document.getElementById('projectModal').addEventListener('click', function(e) {
 
     requestAnimationFrame(follow);
 })();
+
+// Scroll progress bar (indikator posisi scroll di atas viewport)
+(function initScrollProgress() {
+    const bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+
+    let ticking = false;
+    const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = max > 0 ? window.scrollY / max : 0;
+        bar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+        ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+    }, { passive: true });
+    update();
+})();
+
+
