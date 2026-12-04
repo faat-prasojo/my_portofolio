@@ -36,12 +36,26 @@ html.lenis {
 }
 
 .glass-panel-hover {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    translate: 0 0;
+    transition:
+        translate 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        box-shadow 0.32s ease;
 }
 .glass-panel-hover:hover {
-    border-color: rgba(45, 212, 191, 0.3);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+    border-color: rgba(45, 212, 191, 0.4);
+    translate: 0 -6px;
+    box-shadow:
+        0 22px 46px -14px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(45, 212, 191, 0.18);
+}
+@media (prefers-reduced-motion: reduce) {
+    .glass-panel-hover {
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-panel-hover:hover {
+        translate: 0 0;
+    }
 }
 
 /* Custom text gradient */
@@ -121,8 +135,17 @@ html.lenis {
     transition:
         opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--reveal-delay, 0ms);
+        filter 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        translate 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        box-shadow 0.32s ease;
+    transition-delay:
+        var(--reveal-delay, 0ms),
+        var(--reveal-delay, 0ms),
+        var(--reveal-delay, 0ms),
+        0ms,
+        0ms,
+        0ms;
 }
 .js [data-reveal="left"] {
     transform: translate3d(-56px, 0, 0);
