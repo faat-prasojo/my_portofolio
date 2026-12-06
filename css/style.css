@@ -296,6 +296,46 @@ a[class*="rounded-xl"]:focus-visible {
     }
 }
 
+/* Navbar mengikuti palet warna section yang sedang aktif */
+@property --nav-a {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #FFB088;
+}
+@property --nav-b {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #70EFDE;
+}
+@property --nav-accent {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #70EFDE;
+}
+@property --nav-glow {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: rgba(112, 239, 222, 0.28);
+}
+
+#navbar {
+    --nav-a: #FFB088;
+    --nav-b: #70EFDE;
+    --nav-accent: #70EFDE;
+    --nav-glow: rgba(112, 239, 222, 0.28);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #navbar {
+        transition:
+            --nav-a 0.55s ease,
+            --nav-b 0.55s ease,
+            --nav-accent 0.55s ease,
+            --nav-glow 0.55s ease,
+            padding 0.3s ease;
+    }
+}
+
 /* Liquid glass navbar: refraction and specular rim */
 .liquid-glass {
     position: relative;
@@ -311,9 +351,11 @@ a[class*="rounded-xl"]:focus-visible {
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(45, 212, 191, 0.07) 100%);
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 55%, color-mix(in srgb, var(--nav-b) 14%, transparent) 100%);
+    background-color: color-mix(in srgb, var(--nav-a) 7%, transparent);
     backdrop-filter: blur(14px) saturate(180%) brightness(1.06);
     backdrop-filter: url(#liquid-refract) blur(3px) saturate(180%) brightness(1.06);
+    transition: background-color 0.55s ease;
 }
 .liquid-glass::after {
     content: '';
@@ -337,14 +379,14 @@ a[class*="rounded-xl"]:focus-visible {
     bottom: -6px;
     height: 2px;
     border-radius: 2px;
-    background: linear-gradient(90deg, #FFB088 0%, #70EFDE 100%);
+    background: linear-gradient(90deg, var(--nav-a) 0%, var(--nav-b) 100%);
     transform: scaleX(0);
     transform-origin: center;
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .nav-link.is-active,
 .mobile-link.is-active {
-    color: #5EEAD4;
+    color: var(--nav-accent);
 }
 .nav-link.is-active::after {
     transform: scaleX(1);
@@ -360,7 +402,7 @@ a[class*="rounded-xl"]:focus-visible {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #2DD4BF;
+    background: var(--nav-accent);
     transform: translateY(-50%);
 }
 
@@ -371,7 +413,19 @@ a[class*="rounded-xl"]:focus-visible {
 }
 #navbar.is-scrolled .liquid-glass {
     box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.9);
-    border-color: rgba(45, 212, 191, 0.2);
+    border-color: var(--nav-glow);
+}
+
+/* Warna CTA dan hover link mengikuti palet section aktif */
+#navbar .bg-gradient-accent {
+    background-image: linear-gradient(135deg, var(--nav-a) 0%, var(--nav-b) 100%);
+    box-shadow: 0 10px 28px -14px var(--nav-glow);
+}
+
+#navbar .nav-link:hover,
+#navbar .mobile-link:hover,
+#navbar a[aria-label="Beranda"]:hover {
+    color: var(--nav-accent);
 }
 
 /* Modal & lightbox entrance */

@@ -176,8 +176,28 @@ window.addEventListener('scroll', syncNavbar, { passive: true });
 
 // Highlight the navbar link for the section currently in view
 const sectionLinks = document.querySelectorAll('#navbar nav a, #mobileMenu .mobile-link:not(.bg-gradient-accent)');
+
+// Samakan warna navbar dengan palet section yang sedang aktif
+const sectionPaletteVars = [
+    ['--nav-a', '--sec-a'],
+    ['--nav-b', '--sec-b'],
+    ['--nav-accent', '--sec-accent'],
+    ['--nav-glow', '--sec-accent-glow']
+];
+const applySectionPalette = (id) => {
+    const section = document.getElementById(id);
+    if (!section) return;
+
+    const sectionStyles = getComputedStyle(section);
+    sectionPaletteVars.forEach(([navVar, sectionVar]) => {
+        const value = sectionStyles.getPropertyValue(sectionVar).trim();
+        if (value) navbar.style.setProperty(navVar, value);
+    });
+};
+
 const setActiveSection = (id) => {
     sectionLinks.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`));
+    applySectionPalette(id);
 };
 const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -187,6 +207,9 @@ const sectionObserver = new IntersectionObserver((entries) => {
 ['hero', 'about', 'skills', 'projects', 'experience', 'contact'].forEach((id) => {
     sectionObserver.observe(document.getElementById(id));
 });
+
+// Mulai dari palet Hero agar navbar langsung selaras
+applySectionPalette('hero');
 
 
 // Initialize Lucide Icons
