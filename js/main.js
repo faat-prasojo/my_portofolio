@@ -90,6 +90,65 @@ if (window.Lenis) {
     window.lenis = lenis;
 }
 
+// Tombol Home: kembali ke atas dan muat ulang halaman agar semua animasi
+// dan efek mulai lagi dari awal, sama seperti saat pertama kali website dibuka
+const HOME_RESET_FLAG = 'portfolio-home-reset';
+const homeLink = document.querySelector('#navbar a[href="#hero"]');
+
+if (homeLink) {
+    homeLink.addEventListener('click', (event) => {
+        // Biarkan perilaku bawaan saat membuka di tab/window baru
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+
+        try {
+            sessionStorage.setItem(HOME_RESET_FLAG, '1');
+        } catch (error) {
+            // sessionStorage bisa diblokir di beberapa browser
+        }
+
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+        // Buang hash agar setelah reload tidak kembali ke section tertentu
+        try {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+        } catch (error) {
+            // Abaikan bila history tidak bisa diubah (mis. protokol file://)
+        }
+
+        window.scrollTo(0, 0);
+        window.location.reload();
+    });
+}
+
+// Setelah reload dari tombol Home, paksa halaman kembali ke paling atas
+let resetFromHome = false;
+try {
+    resetFromHome = sessionStorage.getItem(HOME_RESET_FLAG) === '1';
+} catch (error) {
+    resetFromHome = false;
+}
+
+if (resetFromHome) {
+    try {
+        sessionStorage.removeItem(HOME_RESET_FLAG);
+    } catch (error) {
+        // abaikan
+    }
+
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+    const snapToTop = () => {
+        window.scrollTo(0, 0);
+        if (window.lenis) window.lenis.scrollTo(0, { immediate: true, force: true });
+    };
+
+    snapToTop();
+    requestAnimationFrame(() => requestAnimationFrame(snapToTop));
+    window.addEventListener('load', snapToTop, { once: true });
+}
+
 // Reveal elements once when they enter the viewport
 const revealElements = document.querySelectorAll('[data-reveal]');
 if ('IntersectionObserver' in window) {
@@ -406,8 +465,6 @@ document.getElementById('projectModal').addEventListener('click', function(e) {
     document.body.append(ring, dot);
     document.body.classList.add('has-custom-cursor');
 
-    const interactiveSelector = 'a, button, [role="button"], input, textarea, select, label, summary, .cursor-hover';
-
     let pointerX = window.innerWidth / 2;
     let pointerY = window.innerHeight / 2;
     let ringX = pointerX;
@@ -430,8 +487,6 @@ document.getElementById('projectModal').addEventListener('click', function(e) {
         pointerY = event.clientY;
 
         dot.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, -50%)`;
-        const hovering = event.target instanceof Element && Boolean(event.target.closest(interactiveSelector));
-        ring.classList.toggle('is-hovering', hovering);
         setVisible(true);
     }, { passive: true });
 

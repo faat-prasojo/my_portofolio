@@ -356,13 +356,6 @@ html.lenis {
     opacity: 1;
 }
 
-.cursor-follower.is-hovering {
-    width: 62px;
-    height: 62px;
-    border-color: rgba(112, 239, 222, 0.95);
-    background: rgba(112, 239, 222, 0.12);
-}
-
 /* Saat klik ditahan, cincin menyusut menjadi titik tebal yang terisi penuh */
 .cursor-follower.is-pressed {
     width: 22px;
@@ -426,68 +419,9 @@ html.lenis {
     opacity: 1;
 }
 
-/* Ripple saat klik: gelombang isi + cincin yang mengembang */
-.click-ripple,
-.click-ripple-ring {
-    position: fixed;
-    width: 16px;
-    height: 16px;
-    border-radius: 9999px;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%) scale(0);
-    will-change: transform, opacity;
-}
-
-.click-ripple {
-    background: radial-gradient(
-        circle,
-        rgba(255, 176, 136, 0.28) 0%,
-        rgba(112, 239, 222, 0.16) 45%,
-        transparent 72%
-    );
-    box-shadow:
-        0 0 18px rgba(112, 239, 222, 0.25),
-        inset 0 0 8px rgba(112, 239, 222, 0.22);
-    animation: clickRippleWave 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.click-ripple-ring {
-    border: 1px solid rgba(112, 239, 222, 0.7);
-    box-shadow: 0 0 12px rgba(112, 239, 222, 0.25);
-    animation: clickRippleRing 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes clickRippleWave {
-    0% {
-        transform: translate(-50%, -50%) scale(0.15);
-        opacity: 0.7;
-    }
-    65% {
-        opacity: 0.3;
-    }
-    100% {
-        transform: translate(-50%, -50%) scale(7);
-        opacity: 0;
-    }
-}
-
-@keyframes clickRippleRing {
-    0% {
-        transform: translate(-50%, -50%) scale(0.2);
-        opacity: 0.8;
-    }
-    100% {
-        transform: translate(-50%, -50%) scale(10);
-        opacity: 0;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .magnetic-field,
-    .magnet-glow,
-    .click-ripple,
-    .click-ripple-ring {
+    .magnet-glow {
         display: none;
     }
 }

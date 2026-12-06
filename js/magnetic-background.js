@@ -1,6 +1,5 @@
-// Magnetic dot-grid background + click ripple
+// Magnetic dot-grid background
 // - Titik-titik grid menjauh dari kursor sehingga tidak ada partikel yang mendekat
-// - Setiap klik memicu gelombang ripple di latar dan riak visual di layar
 (function initMagneticBackground() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reducedMotion.matches) return;
@@ -29,7 +28,6 @@
     let width = 0;
     let height = 0;
     let dots = [];
-    let ripples = [];
     let rafId = null;
     let lastTime = 0;
 
@@ -50,7 +48,6 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         dots = [];
-        ripples = [];
 
         // Center the grid so the layout stays balanced on every viewport
         const startX = (width % SPACING) / 2;
@@ -102,13 +99,6 @@
             dot.x += dot.vx * dt;
             dot.y += dot.vy * dt;
         }
-
-        for (let i = ripples.length - 1; i >= 0; i -= 1) {
-            const ripple = ripples[i];
-            ripple.radius += ripple.speed * dt;
-            ripple.alpha -= 0.014 * dt;
-            if (ripple.alpha <= 0) ripples.splice(i, 1);
-        }
     }
 
     function draw() {
@@ -151,17 +141,6 @@
             }
         }
 
-        // Riak gelombang dari setiap klik
-        for (let i = 0; i < ripples.length; i += 1) {
-            const ripple = ripples[i];
-            ctx.beginPath();
-            ctx.arc(ripple.x, ripple.y, ripple.radius, 0, TAU);
-            ctx.strokeStyle = ripple.color;
-            ctx.globalAlpha = Math.max(0, ripple.alpha);
-            ctx.lineWidth = ripple.width;
-            ctx.stroke();
-        }
-
         ctx.globalAlpha = 1;
     }
 
@@ -194,49 +173,6 @@
         rafId = null;
     }
 
-    function spawnRipple(x, y) {
-        ripples.push({ x, y, radius: 4, speed: 5.5, alpha: 0.55, width: 1.2, color: '#70EFDE' });
-        ripples.push({ x, y, radius: 0, speed: 4.2, alpha: 0.4, width: 0.9, color: '#FFB088' });
-
-        // Dorongan ke luar: titik-titik di sekitar klik memantul seperti gelombang
-        for (let i = 0; i < dots.length; i += 1) {
-            const dot = dots[i];
-            const dx = dot.x - x;
-            const dy = dot.y - y;
-            const dist = Math.sqrt(dx * dx + dy * dy) || 0.0001;
-            const reach = 170;
-
-            if (dist < reach) {
-                const force = (1 - dist / reach) * 9;
-                dot.vx += (dx / dist) * force;
-                dot.vy += (dy / dist) * force;
-            }
-        }
-    }
-
-    function spawnDomRipple(x, y) {
-        const wave = document.createElement('span');
-        wave.className = 'click-ripple';
-        wave.style.left = `${x}px`;
-        wave.style.top = `${y}px`;
-
-        const ring = document.createElement('span');
-        ring.className = 'click-ripple-ring';
-        ring.style.left = `${x}px`;
-        ring.style.top = `${y}px`;
-
-        document.body.append(wave, ring);
-
-        wave.addEventListener('animationend', () => wave.remove(), { once: true });
-        ring.addEventListener('animationend', () => ring.remove(), { once: true });
-
-        // Jaring pengaman kalau animationend tidak terpicu (mis. tab tidak aktif)
-        window.setTimeout(() => {
-            wave.remove();
-            ring.remove();
-        }, 1400);
-    }
-
     document.addEventListener('pointermove', (event) => {
         if (event.pointerType === 'touch') return;
 
@@ -263,12 +199,6 @@
         glowVisible = false;
         glow.classList.remove('is-visible');
     });
-
-    document.addEventListener('pointerdown', (event) => {
-        if (event.pointerType === 'mouse' && event.button !== 0) return;
-        spawnRipple(event.clientX, event.clientY);
-        spawnDomRipple(event.clientX, event.clientY);
-    }, { passive: true });
 
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) stop();
