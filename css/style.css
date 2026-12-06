@@ -43,11 +43,11 @@ html.lenis {
         box-shadow 0.32s ease;
 }
 .glass-panel-hover:hover {
-    border-color: rgba(45, 212, 191, 0.4);
+    border-color: var(--sec-accent, rgba(45, 212, 191, 0.4));
     translate: 0 -6px;
     box-shadow:
         0 22px 46px -14px rgba(0, 0, 0, 0.65),
-        0 0 0 1px rgba(45, 212, 191, 0.18);
+        0 0 0 1px var(--sec-accent-glow, rgba(45, 212, 191, 0.18));
 }
 @media (prefers-reduced-motion: reduce) {
     .glass-panel-hover {
@@ -56,6 +56,107 @@ html.lenis {
     .glass-panel-hover:hover {
         translate: 0 0;
     }
+}
+
+/* Alur warna per section:
+   peach -> mint -> cyan -> sky -> violet -> rose -> peach.
+   Ujung gradasi tiap section selalu sama dengan awal section berikutnya,
+   jadi warna tetap berbeda per section tetapi transisinya menyambung. */
+#hero {
+    --sec-a: #FFB088;
+    --sec-b: #70EFDE;
+    --sec-accent: #70EFDE;
+    --sec-accent-glow: rgba(112, 239, 222, 0.28);
+    background-image:
+        radial-gradient(70% 65% at 12% 8%, rgba(255, 176, 136, 0.15), transparent 62%),
+        radial-gradient(75% 70% at 88% 92%, rgba(112, 239, 222, 0.14), transparent 65%),
+        linear-gradient(180deg, rgba(255, 176, 136, 0.10) 0%, rgba(112, 239, 222, 0.08) 100%);
+}
+
+#about {
+    --sec-a: #70EFDE;
+    --sec-b: #67E8F9;
+    --sec-accent: #67E8F9;
+    --sec-accent-glow: rgba(103, 232, 249, 0.26);
+    background-image:
+        radial-gradient(65% 55% at 85% 10%, rgba(112, 239, 222, 0.12), transparent 62%),
+        radial-gradient(75% 65% at 8% 100%, rgba(103, 232, 249, 0.13), transparent 65%),
+        linear-gradient(180deg, rgba(112, 239, 222, 0.08) 0%, rgba(103, 232, 249, 0.09) 100%);
+}
+
+#skills {
+    --sec-a: #67E8F9;
+    --sec-b: #93C5FD;
+    --sec-accent: #93C5FD;
+    --sec-accent-glow: rgba(147, 197, 253, 0.26);
+    background-image:
+        radial-gradient(60% 55% at 12% 8%, rgba(103, 232, 249, 0.13), transparent 60%),
+        radial-gradient(75% 65% at 92% 100%, rgba(147, 197, 253, 0.14), transparent 64%),
+        linear-gradient(180deg, rgba(103, 232, 249, 0.09) 0%, rgba(147, 197, 253, 0.095) 100%);
+}
+
+#projects {
+    --sec-a: #93C5FD;
+    --sec-b: #C4B5FD;
+    --sec-accent: #C4B5FD;
+    --sec-accent-glow: rgba(196, 181, 253, 0.26);
+    background-image:
+        radial-gradient(65% 55% at 88% 8%, rgba(147, 197, 253, 0.13), transparent 62%),
+        radial-gradient(70% 65% at 6% 100%, rgba(196, 181, 253, 0.14), transparent 64%),
+        linear-gradient(180deg, rgba(147, 197, 253, 0.095) 0%, rgba(196, 181, 253, 0.10) 100%);
+}
+
+#experience {
+    --sec-a: #C4B5FD;
+    --sec-b: #FDA4AF;
+    --sec-accent: #FDA4AF;
+    --sec-accent-glow: rgba(253, 164, 175, 0.25);
+    background-image:
+        radial-gradient(60% 55% at 10% 8%, rgba(196, 181, 253, 0.13), transparent 60%),
+        radial-gradient(75% 65% at 92% 100%, rgba(253, 164, 175, 0.13), transparent 64%),
+        linear-gradient(180deg, rgba(196, 181, 253, 0.10) 0%, rgba(253, 164, 175, 0.09) 100%);
+}
+
+#contact {
+    --sec-a: #FDA4AF;
+    --sec-b: #FFB088;
+    --sec-accent: #FFB088;
+    --sec-accent-glow: rgba(255, 176, 136, 0.27);
+    background-image:
+        radial-gradient(65% 55% at 88% 8%, rgba(253, 164, 175, 0.12), transparent 62%),
+        radial-gradient(80% 70% at 10% 100%, rgba(255, 176, 136, 0.15), transparent 66%),
+        linear-gradient(180deg, rgba(253, 164, 175, 0.09) 0%, rgba(255, 176, 136, 0.10) 100%);
+}
+
+/* Label kecil dan garis pemisah mengikuti warna section masing-masing */
+.section-eyebrow {
+    color: var(--sec-accent, #2DD4BF);
+}
+
+.section-divider {
+    background-image: linear-gradient(90deg, var(--sec-a, #FFB088) 0%, var(--sec-b, #70EFDE) 100%);
+}
+
+/* Hover tipis untuk tombol: cincin aksen 1px mengikuti warna section */
+button,
+a[class*="rounded-lg"],
+a[class*="rounded-xl"] {
+    outline: 1px solid transparent;
+    outline-offset: 2px;
+    transition: outline-color 0.25s ease;
+}
+
+button:hover,
+a[class*="rounded-lg"]:hover,
+a[class*="rounded-xl"]:hover {
+    outline-color: var(--sec-accent, #70EFDE);
+}
+
+button:focus-visible,
+a[class*="rounded-lg"]:focus-visible,
+a[class*="rounded-xl"]:focus-visible {
+    outline: 1px solid var(--sec-accent, #70EFDE);
+    outline-offset: 2px;
 }
 
 /* Custom text gradient */
