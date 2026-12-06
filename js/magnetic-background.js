@@ -8,11 +8,7 @@
     canvas.className = 'magnetic-field';
     canvas.setAttribute('aria-hidden', 'true');
 
-    const glow = document.createElement('div');
-    glow.className = 'magnet-glow';
-    glow.setAttribute('aria-hidden', 'true');
-
-    document.body.append(canvas, glow);
+    document.body.append(canvas);
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -32,9 +28,6 @@
     let lastTime = 0;
 
     const pointer = { x: -9999, y: -9999, active: false };
-    let glowX = window.innerWidth / 2;
-    let glowY = window.innerHeight / 2;
-    let glowVisible = false;
 
     function buildGrid() {
         width = window.innerWidth;
@@ -151,13 +144,6 @@
         update(dt);
         draw();
 
-        // Glow mengikuti kursor dengan sedikit lag agar terasa magnetik
-        if (pointer.active) {
-            glowX += (pointer.x - glowX) * 0.12;
-            glowY += (pointer.y - glowY) * 0.12;
-            glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0)`;
-        }
-
         rafId = requestAnimationFrame(loop);
     }
 
@@ -179,25 +165,14 @@
         pointer.x = event.clientX;
         pointer.y = event.clientY;
         pointer.active = true;
-
-        if (!glowVisible) {
-            glowVisible = true;
-            glowX = event.clientX;
-            glowY = event.clientY;
-            glow.classList.add('is-visible');
-        }
     }, { passive: true });
 
     document.addEventListener('mouseleave', () => {
         pointer.active = false;
-        glowVisible = false;
-        glow.classList.remove('is-visible');
     });
 
     window.addEventListener('blur', () => {
         pointer.active = false;
-        glowVisible = false;
-        glow.classList.remove('is-visible');
     });
 
     document.addEventListener('visibilitychange', () => {
