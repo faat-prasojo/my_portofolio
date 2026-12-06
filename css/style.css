@@ -442,32 +442,32 @@ html.lenis {
 .click-ripple {
     background: radial-gradient(
         circle,
-        rgba(255, 176, 136, 0.35) 0%,
-        rgba(112, 239, 222, 0.2) 45%,
+        rgba(255, 176, 136, 0.28) 0%,
+        rgba(112, 239, 222, 0.16) 45%,
         transparent 72%
     );
     box-shadow:
-        0 0 26px rgba(112, 239, 222, 0.35),
-        inset 0 0 12px rgba(112, 239, 222, 0.3);
-    animation: clickRippleWave 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        0 0 18px rgba(112, 239, 222, 0.25),
+        inset 0 0 8px rgba(112, 239, 222, 0.22);
+    animation: clickRippleWave 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .click-ripple-ring {
-    border: 1.5px solid rgba(112, 239, 222, 0.85);
-    box-shadow: 0 0 18px rgba(112, 239, 222, 0.35);
-    animation: clickRippleRing 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    border: 1px solid rgba(112, 239, 222, 0.7);
+    box-shadow: 0 0 12px rgba(112, 239, 222, 0.25);
+    animation: clickRippleRing 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes clickRippleWave {
     0% {
         transform: translate(-50%, -50%) scale(0.15);
-        opacity: 0.9;
+        opacity: 0.7;
     }
     65% {
-        opacity: 0.45;
+        opacity: 0.3;
     }
     100% {
-        transform: translate(-50%, -50%) scale(15);
+        transform: translate(-50%, -50%) scale(7);
         opacity: 0;
     }
 }
@@ -475,10 +475,10 @@ html.lenis {
 @keyframes clickRippleRing {
     0% {
         transform: translate(-50%, -50%) scale(0.2);
-        opacity: 0.95;
+        opacity: 0.8;
     }
     100% {
-        transform: translate(-50%, -50%) scale(22);
+        transform: translate(-50%, -50%) scale(10);
         opacity: 0;
     }
 }

@@ -195,8 +195,8 @@
     }
 
     function spawnRipple(x, y) {
-        ripples.push({ x, y, radius: 4, speed: 9, alpha: 0.7, width: 1.4, color: '#70EFDE' });
-        ripples.push({ x, y, radius: 0, speed: 7, alpha: 0.55, width: 1, color: '#FFB088' });
+        ripples.push({ x, y, radius: 4, speed: 5.5, alpha: 0.55, width: 1.2, color: '#70EFDE' });
+        ripples.push({ x, y, radius: 0, speed: 4.2, alpha: 0.4, width: 0.9, color: '#FFB088' });
 
         // Dorongan ke luar: titik-titik di sekitar klik memantul seperti gelombang
         for (let i = 0; i < dots.length; i += 1) {
@@ -204,10 +204,10 @@
             const dx = dot.x - x;
             const dy = dot.y - y;
             const dist = Math.sqrt(dx * dx + dy * dy) || 0.0001;
-            const reach = 260;
+            const reach = 170;
 
             if (dist < reach) {
-                const force = (1 - dist / reach) * 16;
+                const force = (1 - dist / reach) * 9;
                 dot.vx += (dx / dist) * force;
                 dot.vy += (dy / dist) * force;
             }
