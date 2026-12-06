@@ -384,6 +384,114 @@ html.lenis {
     }
 }
 
+/* Magnetic dot-grid background (titik grid menjauh saat kursor mendekat) */
+.magnetic-field {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.1s ease;
+}
+
+.magnetic-field.is-ready {
+    opacity: 1;
+}
+
+/* Ambient glow yang mengikuti kursor di belakang konten */
+.magnet-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 560px;
+    height: 560px;
+    margin: -280px 0 0 -280px;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    background: radial-gradient(
+        circle,
+        rgba(45, 212, 191, 0.16) 0%,
+        rgba(45, 212, 191, 0.07) 34%,
+        rgba(251, 146, 60, 0.05) 56%,
+        transparent 72%
+    );
+    filter: blur(8px);
+    transition: opacity 0.5s ease;
+    will-change: transform, opacity;
+}
+
+.magnet-glow.is-visible {
+    opacity: 1;
+}
+
+/* Ripple saat klik: gelombang isi + cincin yang mengembang */
+.click-ripple,
+.click-ripple-ring {
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%) scale(0);
+    will-change: transform, opacity;
+}
+
+.click-ripple {
+    background: radial-gradient(
+        circle,
+        rgba(255, 176, 136, 0.35) 0%,
+        rgba(112, 239, 222, 0.2) 45%,
+        transparent 72%
+    );
+    box-shadow:
+        0 0 26px rgba(112, 239, 222, 0.35),
+        inset 0 0 12px rgba(112, 239, 222, 0.3);
+    animation: clickRippleWave 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.click-ripple-ring {
+    border: 1.5px solid rgba(112, 239, 222, 0.85);
+    box-shadow: 0 0 18px rgba(112, 239, 222, 0.35);
+    animation: clickRippleRing 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes clickRippleWave {
+    0% {
+        transform: translate(-50%, -50%) scale(0.15);
+        opacity: 0.9;
+    }
+    65% {
+        opacity: 0.45;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(15);
+        opacity: 0;
+    }
+}
+
+@keyframes clickRippleRing {
+    0% {
+        transform: translate(-50%, -50%) scale(0.2);
+        opacity: 0.95;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(22);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .magnetic-field,
+    .magnet-glow,
+    .click-ripple,
+    .click-ripple-ring {
+        display: none;
+    }
+}
+
 /* Scroll progress bar (indikator posisi scroll di atas viewport) */
 .scroll-progress {
     position: fixed;
