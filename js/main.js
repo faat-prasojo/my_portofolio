@@ -496,7 +496,7 @@ document.getElementById('projectModal').addEventListener('click', function(e) {
     let lastFrame = performance.now();
 
     // Semakin besar nilainya, semakin cepat cincin mengejar kursor.
-    const FOLLOW_EASE = 0.42;
+    const FOLLOW_EASE = 0.55;
     // Jika jarak sudah sangat dekat, langsung tempelkan agar tidak terasa "berat".
     const SNAP_DISTANCE = 0.15;
 
