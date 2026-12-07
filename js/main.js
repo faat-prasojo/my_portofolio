@@ -307,7 +307,7 @@ const modalData = {
     project1: {
         title: "Sistem Manajemen Inventaris FIFO UMKM Supplier Telur",
         period: "Januari 2026 - Juni 2026",
-        role: "Front-End Developer",
+        role: "Full-Stack Developer",
         repo: "https://github.com/faat-prasojo/Supplier_telur",
         images: [
             { src: "images/supplier-telur-1.png", caption: "Dashboard Admin" },
@@ -315,11 +315,12 @@ const modalData = {
         ],
         stack: ["Laravel", "PHP", "HTML", "CSS", "JavaScript", "PostgreSQL", "GitHub"],
         details: [
-            "Pengembangan algoritma perhitungan FIFO (First-In-First-Out) untuk penentuan Harga Pokok Penjualan (HPP) secara tepat.",
-            "Sistem Multi-Autentikasi terpisah untuk hak akses Admin Toko dan Pelanggan.",
-            "Kalkulasi biaya logistik dan pengiriman secara reaktif berdasarkan jarak lokasi pelanggan dan opsi moda kendaraan.",
+            "Merancang dan mengembangkan aplikasi web manajemen inventaris end-to-end berbasis metode FIFO (First-In-First-Out) dengan kalkulasi HPP (Harga Pokok Penjualan) otomatis menggunakan Laravel, PHP, PostgreSQL, HTML, CSS, dan JavaScript.",
+            "Membangun arsitektur basis data relasional serta mengimplementasikan fitur inti pada sisi back-end dan front-end.",
+            "Sistem Multi-Autentikasi terpisah untuk hak akses Admin dan Pelanggan.",
+            "Kalkulasi biaya logistik dan pengiriman secara real-time berdasarkan jarak lokasi pelanggan dan jenis kendaraan.",
             "Integrasi modul pencatatan dan Manajemen Piutang pelanggan.",
-            "Penggunaan GitHub Workflow untuk kolaborasi tim 5 orang (PM, Back-End, UI/UX, Front-End)."
+            "Berkolaborasi lintas fungsi dalam tim 5 orang (bersama Project Manager dan UI/UX Designer) melalui GitHub Workflow."
         ]
     },
     project2: {
