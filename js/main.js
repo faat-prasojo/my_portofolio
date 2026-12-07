@@ -311,7 +311,9 @@ const modalData = {
         repo: "https://github.com/faat-prasojo/Supplier_telur",
         images: [
             { src: "images/supplier-telur-1.png", caption: "Dashboard Admin" },
-            { src: "images/supplier-telur-2.png", caption: "Manajemen Stok & Perhitungan FIFO" }
+            { src: "images/supplier-telur-2.png", caption: "Manajemen Stok & Perhitungan FIFO" },
+            { src: "images/supplier-telur-dashboard-customer.png", caption: "Dashboard Pelanggan" },
+            { src: "images/supplier-telur-log-keuangan.png", caption: "Log Keuangan & Manajemen Piutang" }
         ],
         stack: ["Laravel", "PHP", "HTML", "CSS", "JavaScript", "PostgreSQL", "GitHub"],
         details: [
