@@ -493,6 +493,12 @@ document.getElementById('projectModal').addEventListener('click', function(e) {
     let ringX = pointerX;
     let ringY = pointerY;
     let visible = false;
+    let lastFrame = performance.now();
+
+    // Semakin besar nilainya, semakin cepat cincin mengejar kursor.
+    const FOLLOW_EASE = 0.42;
+    // Jika jarak sudah sangat dekat, langsung tempelkan agar tidak terasa "berat".
+    const SNAP_DISTANCE = 0.15;
 
     function setVisible(next) {
         if (visible === next) return;
@@ -525,9 +531,18 @@ document.getElementById('projectModal').addEventListener('click', function(e) {
     document.addEventListener('pointerup', () => setPressed(false));
     document.addEventListener('pointercancel', () => setPressed(false));
 
-    function follow() {
-        ringX += (pointerX - ringX) * 0.18;
-        ringY += (pointerY - ringY) * 0.18;
+    function follow(now) {
+        // Normalisasi ke 60fps agar respons tetap sama di layar 120Hz/144Hz.
+        const dt = Math.min((now - lastFrame) / 16.667, 4) || 1;
+        lastFrame = now;
+
+        const easing = 1 - Math.pow(1 - FOLLOW_EASE, dt);
+        ringX += (pointerX - ringX) * easing;
+        ringY += (pointerY - ringY) * easing;
+
+        if (Math.abs(pointerX - ringX) < SNAP_DISTANCE) ringX = pointerX;
+        if (Math.abs(pointerY - ringY) < SNAP_DISTANCE) ringY = pointerY;
+
         ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
         requestAnimationFrame(follow);
     }

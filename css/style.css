@@ -488,12 +488,12 @@ a[class*="rounded-xl"]:focus-visible {
     border-radius: 9999px;
     background: rgba(112, 239, 222, 0.05);
     transition:
-        width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.28s ease,
-        border-color 0.28s ease,
-        box-shadow 0.28s ease,
-        opacity 0.2s ease;
+        width 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        opacity 0.15s ease;
 }
 
 .cursor-follower-dot {
